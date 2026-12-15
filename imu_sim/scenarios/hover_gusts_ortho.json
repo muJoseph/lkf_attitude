@@ -1,0 +1,30 @@
+{
+  "_comment": "hover_gusts extended: keep the original tilt events and first lateral gust pair (y then x), pause, then shove from the remaining orthogonal directions (+/-x, +/-y, +/-z) so the filter sees wind on every axis.",
+  "name": "hover_gusts_ortho",
+  "duration_s": 95,
+  "seed": 7,
+  "body_frame": "flu",
+  "initial_attitude_deg": [0, 0, 0],
+  "sensor": { "odr_hz": 104, "accel_fs_g": 2, "gyro_fs_dps": 250 },
+  "vibration": { "accel_rms_g": [0.01, 0.01, 0.02], "gyro_rms_dps": [0.05, 0.05, 0.05] },
+  "perturbations": [
+    { "kind": "tilt_noise", "axis": "roll",  "start_s": 0, "duration_s": 95, "amplitude": 0.3, "freq_hz": 2, "ramp_s": 2 },
+    { "kind": "tilt_noise", "axis": "pitch", "start_s": 0, "duration_s": 95, "amplitude": 0.3, "freq_hz": 2, "ramp_s": 2 },
+    { "kind": "tilt_noise", "axis": "yaw",   "start_s": 0, "duration_s": 95, "amplitude": 0.5, "freq_hz": 0.5, "ramp_s": 2 },
+
+    { "kind": "tilt_pulse", "axis": "roll",  "start_s": 8,  "duration_s": 3, "amplitude": 8,  "ramp_s": 0.5 },
+    { "kind": "tilt_pulse", "axis": "pitch", "start_s": 16, "duration_s": 3, "amplitude": -6, "ramp_s": 0.5 },
+    { "kind": "tilt_sine",  "axis": "roll",  "start_s": 24, "duration_s": 6, "amplitude": 4,  "freq_hz": 1.5 },
+
+    { "kind": "accel_pulse", "axis": "y", "start_s": 34, "duration_s": 1.0, "amplitude": 2.0 },
+    { "kind": "accel_pulse", "axis": "x", "start_s": 40, "duration_s": 1.5, "amplitude": -1.5 },
+    { "kind": "accel_sine",  "axis": "z", "start_s": 46, "duration_s": 5.0, "amplitude": 1.0, "freq_hz": 1.0 },
+
+    { "kind": "accel_pulse", "axis": "x", "start_s": 58, "duration_s": 1.2, "amplitude": 1.8 },
+    { "kind": "accel_pulse", "axis": "y", "start_s": 64, "duration_s": 1.2, "amplitude": -2.2 },
+    { "kind": "accel_pulse", "axis": "z", "start_s": 70, "duration_s": 1.0, "amplitude": 1.6 },
+    { "kind": "accel_pulse", "axis": "x", "start_s": 76, "duration_s": 1.0, "amplitude": -1.4 },
+    { "kind": "accel_pulse", "axis": "y", "start_s": 81, "duration_s": 1.0, "amplitude": 1.5 },
+    { "kind": "accel_pulse", "axis": "z", "start_s": 86, "duration_s": 1.2, "amplitude": -1.8 }
+  ]
+}

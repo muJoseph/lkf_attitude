@@ -1,0 +1,29 @@
+{
+  "_comment": "Combined demo: RPY axis steps (unequal amplitudes, yaw CCW then CW), brief settle, then orthogonal wind gusts on x/y/z both signs, then quiet hover for filter recovery.",
+  "name": "hover_mission",
+  "duration_s": 110,
+  "seed": 13,
+  "body_frame": "flu",
+  "initial_attitude_deg": [0, 0, 0],
+  "sensor": { "odr_hz": 104, "accel_fs_g": 2, "gyro_fs_dps": 250 },
+  "vibration": { "accel_rms_g": [0.01, 0.01, 0.02], "gyro_rms_dps": [0.05, 0.05, 0.05] },
+  "perturbations": [
+    { "kind": "tilt_noise", "axis": "roll",  "start_s": 0, "duration_s": 110, "amplitude": 0.25, "freq_hz": 2, "ramp_s": 2 },
+    { "kind": "tilt_noise", "axis": "pitch", "start_s": 0, "duration_s": 110, "amplitude": 0.25, "freq_hz": 2, "ramp_s": 2 },
+    { "kind": "tilt_noise", "axis": "yaw",   "start_s": 0, "duration_s": 110, "amplitude": 0.4,  "freq_hz": 0.5, "ramp_s": 2 },
+
+    { "kind": "tilt_pulse", "axis": "roll",  "start_s": 5,  "duration_s": 3.5, "amplitude": 14,  "ramp_s": 0.5 },
+    { "kind": "tilt_pulse", "axis": "roll",  "start_s": 12, "duration_s": 3.5, "amplitude": -9,  "ramp_s": 0.5 },
+    { "kind": "tilt_pulse", "axis": "pitch", "start_s": 20, "duration_s": 3.5, "amplitude": 11,  "ramp_s": 0.5 },
+    { "kind": "tilt_pulse", "axis": "pitch", "start_s": 27, "duration_s": 3.5, "amplitude": -16, "ramp_s": 0.5 },
+    { "kind": "tilt_pulse", "axis": "yaw",   "start_s": 35, "duration_s": 4,   "amplitude": 22,  "ramp_s": 0.7 },
+    { "kind": "tilt_pulse", "axis": "yaw",   "start_s": 43, "duration_s": 4,   "amplitude": -28, "ramp_s": 0.7 },
+
+    { "kind": "accel_pulse", "axis": "y", "start_s": 55, "duration_s": 1.0, "amplitude": 2.0 },
+    { "kind": "accel_pulse", "axis": "x", "start_s": 60, "duration_s": 1.2, "amplitude": -1.6 },
+    { "kind": "accel_pulse", "axis": "x", "start_s": 68, "duration_s": 1.0, "amplitude": 1.7 },
+    { "kind": "accel_pulse", "axis": "y", "start_s": 73, "duration_s": 1.0, "amplitude": -2.1 },
+    { "kind": "accel_pulse", "axis": "z", "start_s": 78, "duration_s": 1.0, "amplitude": 1.5 },
+    { "kind": "accel_pulse", "axis": "z", "start_s": 83, "duration_s": 1.0, "amplitude": -1.7 }
+  ]
+}

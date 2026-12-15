@@ -1,0 +1,16 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# IMU generator outputs (regenerate with setup_env.ps1 / generate_imu.bat)
+imu_sim/output/
+
+## QSPICE
+*.qraw
+*.qopraw
+*.dll
+
+# MATLAB
+*.asv
+*.mat

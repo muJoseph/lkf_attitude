@@ -1,0 +1,9 @@
+{
+  "_comment": "Baseline: perfect hover with only sensor noise/bias. Use this to tune the filter's noise terms first.",
+  "name": "hover_clean",
+  "duration_s": 30,
+  "seed": 1,
+  "body_frame": "flu",
+  "sensor": { "odr_hz": 104, "accel_fs_g": 2, "gyro_fs_dps": 250 },
+  "perturbations": []
+}

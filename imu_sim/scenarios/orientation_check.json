@@ -1,0 +1,25 @@
+{
+  "_comment": "Noiseless orientation check for the lkf_attitude QSPICE block. Starts tilted roll +10 / pitch -5 deg (unequal magnitudes so an ax/ay swap or sign error is visible); the filter starts at 0 and must converge to these. Roll then pitch pulses (positive = right side down / nose down, FLU) check the gyro signs while moving. All sensor errors are off, so any filter-vs-truth error comes from orientation/sign/units, not noise.",
+  "name": "orientation_check",
+  "duration_s": 20,
+  "seed": 1,
+  "body_frame": "flu",
+  "initial_attitude_deg": [10.0, -5.0, 0.0],
+  "sensor": {
+    "odr_hz": 104,
+    "accel_fs_g": 2,
+    "gyro_fs_dps": 250,
+    "quantize": false,
+    "gyro_noise_mdps_rt_hz": 0.0,
+    "accel_noise_ug_rt_hz": 1e-9,
+    "accel_offset_mg": 0.0,
+    "gyro_offset_dps": 0.0,
+    "gyro_scale_error_pct": 0.0,
+    "gyro_bias_instab_dph": 0.0,
+    "accel_bias_instab_mg": 0.0
+  },
+  "perturbations": [
+    { "kind": "tilt_pulse", "axis": "roll",  "start_s": 6.0,  "duration_s": 3.0, "amplitude": 8.0 },
+    { "kind": "tilt_pulse", "axis": "pitch", "start_s": 12.0, "duration_s": 3.0, "amplitude": 8.0 }
+  ]
+}

@@ -1,0 +1,53 @@
+/*
+ * tilt_angle.h
+ *
+ *  Created on: Jan 27, 2024
+ *  Author: Joe Corteo
+ *  Website: https://www.mujoseph.com/
+ *  GitHub: https://github.com/mujoseph
+ */
+
+#ifndef TILT_ANGLE_H_
+#define TILT_ANGLE_H_
+
+//////////////////////////////////////////////////////////////////////////////////////////////
+// INCLUDE
+//////////////////////////////////////////////////////////////////////////////////////////////
+
+#include "platform_types.h"
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+//////////////////////////////////////////////////////////////////////////////////////////////
+// TYPES
+//////////////////////////////////////////////////////////////////////////////////////////////
+
+typedef float tilt_angle_data_t;
+
+typedef struct _tilt_angle_in
+{
+    tilt_angle_data_t        accel_xyz[3];      // Specific force along x, y, z (g; ratio cancels the unit)
+
+}tilt_angle_in_t;
+
+typedef struct _tilt_angle_out
+{
+    tilt_angle_data_t        phi_roll_deg;           // Degrees
+    tilt_angle_data_t        theta_pitch_deg;        // Degrees
+
+}tilt_angle_out_t;
+
+//////////////////////////////////////////////////////////////////////////////////////////////
+// API
+//////////////////////////////////////////////////////////////////////////////////////////////
+
+extern void tilt_angle_compute( tilt_angle_in_t *pIn, tilt_angle_out_t *pOut );
+
+
+#ifdef __cplusplus
+}
+#endif
+
+#endif /* TILT_ANGLE_H_ */

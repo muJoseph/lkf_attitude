@@ -1,0 +1,7 @@
+numpy>=1.26
+scipy>=1.11
+matplotlib>=3.8
+pillow>=10.0
+# gnss-ins-sim is not published on PyPI; install from GitHub. Pinned to a known-good commit
+# (it is a v3 alpha and its API changed between releases).
+gnss-ins-sim @ git+https://github.com/Aceinna/gnss-ins-sim.git@966ff271bf21d08fbd0e31d1eb47fa5f3acef8d3

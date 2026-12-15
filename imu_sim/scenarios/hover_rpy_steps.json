@@ -1,0 +1,24 @@
+{
+  "_comment": "Commanded axis steps then settle: roll + then - (different amplitudes), pitch + then - (different amplitudes), yaw CCW then CW (FLU: +yaw = CCW). Each tilt_pulse returns to level so the end is normal hover.",
+  "name": "hover_rpy_steps",
+  "duration_s": 75,
+  "seed": 11,
+  "body_frame": "flu",
+  "initial_attitude_deg": [0, 0, 0],
+  "sensor": { "odr_hz": 104, "accel_fs_g": 2, "gyro_fs_dps": 250 },
+  "vibration": { "accel_rms_g": [0.008, 0.008, 0.015], "gyro_rms_dps": [0.04, 0.04, 0.04] },
+  "perturbations": [
+    { "kind": "tilt_noise", "axis": "roll",  "start_s": 0, "duration_s": 75, "amplitude": 0.25, "freq_hz": 2, "ramp_s": 2 },
+    { "kind": "tilt_noise", "axis": "pitch", "start_s": 0, "duration_s": 75, "amplitude": 0.25, "freq_hz": 2, "ramp_s": 2 },
+    { "kind": "tilt_noise", "axis": "yaw",   "start_s": 0, "duration_s": 75, "amplitude": 0.4,  "freq_hz": 0.5, "ramp_s": 2 },
+
+    { "kind": "tilt_pulse", "axis": "roll",  "start_s": 6,  "duration_s": 4, "amplitude": 12,  "ramp_s": 0.6 },
+    { "kind": "tilt_pulse", "axis": "roll",  "start_s": 14, "duration_s": 4, "amplitude": -8,  "ramp_s": 0.6 },
+
+    { "kind": "tilt_pulse", "axis": "pitch", "start_s": 24, "duration_s": 4, "amplitude": 10,  "ramp_s": 0.6 },
+    { "kind": "tilt_pulse", "axis": "pitch", "start_s": 32, "duration_s": 4, "amplitude": -15, "ramp_s": 0.6 },
+
+    { "kind": "tilt_pulse", "axis": "yaw",   "start_s": 42, "duration_s": 5, "amplitude": 25,  "ramp_s": 0.8 },
+    { "kind": "tilt_pulse", "axis": "yaw",   "start_s": 52, "duration_s": 5, "amplitude": -30, "ramp_s": 0.8 }
+  ]
+}

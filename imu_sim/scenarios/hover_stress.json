@@ -1,0 +1,24 @@
+{
+  "_comment": "Filter stress test: starts tilted, sustained lateral acceleration (accelerometer tilt is wrong), motor-like vibration tone and a fast wobble.",
+  "name": "hover_stress",
+  "duration_s": 45,
+  "seed": 3,
+  "body_frame": "flu",
+  "initial_attitude_deg": [10, -8, 0],
+  "sensor": { "odr_hz": 208, "accel_fs_g": 4, "gyro_fs_dps": 500 },
+  "vibration": {
+    "accel_rms_g": [0.02, 0.02, 0.03],
+    "gyro_rms_dps": [0.1, 0.1, 0.1],
+    "tone_hz": 60,
+    "accel_tone_g": [0.05, 0.05, 0.08],
+    "gyro_tone_dps": [0.3, 0.3, 0.3]
+  },
+  "perturbations": [
+    { "kind": "tilt_sine",  "axis": "pitch", "start_s": 5,  "duration_s": 8, "amplitude": 6, "freq_hz": 3 },
+    { "kind": "tilt_pulse", "axis": "roll",  "start_s": 15, "duration_s": 4, "amplitude": 20, "ramp_s": 0.3 },
+    { "kind": "accel_pulse", "axis": "x", "start_s": 22, "duration_s": 3, "amplitude": 3.0, "return_to_rest": false },
+    { "kind": "accel_pulse", "axis": "x", "start_s": 28, "duration_s": 3, "amplitude": -3.0, "return_to_rest": false },
+    { "kind": "tilt_noise", "axis": "roll",  "start_s": 34, "duration_s": 10, "amplitude": 3, "freq_hz": 6 },
+    { "kind": "tilt_noise", "axis": "pitch", "start_s": 34, "duration_s": 10, "amplitude": 3, "freq_hz": 6 }
+  ]
+}
