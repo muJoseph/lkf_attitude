@@ -1,6 +1,8 @@
 # Brief
 
-A floating-point C implementation of a 2-state (roll and pitch) Linear Kalman Filter (LKF) for IMU attitude estimation, with sliding-window measurement/process variance estimation and a chi-square Normalized Innovation Squared (NIS) accelerometer gate to reject transient linear-acceleration disturbances (e.g. wind gusts).
+A floating-point C implementation of a two-state (roll and pitch) Linear Kalman Filter (LKF) for IMU attitude estimation, with sliding-window measurement/process variance estimation and a chi-square Normalized Innovation Squared (NIS) accelerometer gate to reject transient linear-acceleration disturbances (e.g. wind gusts).
+
+**Full derivation available [here](https://www.mujoseph.com/projects/lkf-attitude).**
 
 # Directory
 
@@ -73,7 +75,8 @@ lkf_attitude_diagnostic_t *pDiag = lkf_attitude_get_diagnostic_handle(&att);
 
 ### Notes
 
-- **Yaw is not a state** of this filter; it estimates roll ($\phi$) and pitch ($\theta$) under small-angle assumptions.
+- **Yaw is not a state** of this filter; 
+- Roll ($\phi$) and pitch ($\theta$) are estimated under small-angle assumptions. This LKF would not be suitable for attitude estimation of an acrobatic drone, where the maneuvers are aggressive (i.e., pitch/roll/yaw angles are large, causing the drone's body frame to tilt far from the earth's gravity vector ).
 - **Variance warm-up:** The four sliding-window variance estimators (length `LKF_ATTITUDE_VAR_WINDOW_LEN` in `lkf_attitude.c`, default 32) output `0` until the first full window accumulates.
 - **Heap usage:** `lkf_attitude_init()` allocates filter matrices and variance windows on the C heap (`malloc`); call `lkf_attitude_deInit()` to release them.
 
